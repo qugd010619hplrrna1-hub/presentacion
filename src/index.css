@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #050505;
+  --color-accent: #f59e0b;
+  --color-text-muted: #a1a1aa;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-muted antialiased;
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  .hero-title {
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+  }
+
+  .reveal-text {
+    background: linear-gradient(to bottom, #fff 40%, #52525b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-border {
+    @apply border-t border-white/5;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    @apply border-amber-500/30 bg-amber-500/[0.02];
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+}
+
+::selection {
+  @apply bg-amber-500 text-black;
+}
